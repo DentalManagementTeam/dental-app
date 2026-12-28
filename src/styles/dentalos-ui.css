@@ -1,0 +1,1143 @@
+/* Scoped from design/dentalos-ui/styles.css and patient-directory.css.
+   Rules stay under .dentalos-ui so other screens keep their own controls. */
+
+.dentalos-ui {
+  --emerald: #047857;
+  --deep: #004b39;
+  --mint: #d1fae5;
+  --ink: #102c29;
+  --muted: #60747b;
+  --line: #dceae7;
+  --shadow: 0 5px 14px #064e3b12;
+  --radius: 14px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.dentalos-ui button,
+.dentalos-ui input,
+.dentalos-ui select {
+  font: inherit;
+}
+
+.dentalos-ui button,
+.dentalos-ui select {
+  cursor: pointer;
+}
+
+.dentalos-ui button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dentalos-ui button:focus-visible,
+.dentalos-ui input:focus-visible,
+.dentalos-ui select:focus-visible {
+  outline: 3px solid #34d399;
+  outline-offset: 2px;
+}
+
+.dentalos-ui .glass,
+.dentalos-ui .icon-button,
+.dentalos-ui.topbar select,
+.dentalos-ui .toolbar select,
+.dentalos-ui .toolbar input {
+  border: 1px solid #d3e7e2;
+  border-radius: 11px;
+  min-height: 38px;
+  padding: 9px 13px;
+  color: #064e3b;
+  background: linear-gradient(150deg, #ffffffee, #dff8efbb);
+  box-shadow: inset 0 1px 1px #fff, 0 3px 7px #065f4612;
+  backdrop-filter: blur(14px);
+}
+
+.dentalos-ui .glass {
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dentalos-ui .glass:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px #065f4629;
+}
+
+.dentalos-ui .primary {
+  color: white;
+  border-color: #62d6b0;
+  background: linear-gradient(160deg, #51bfa2 0%, #087e60 42%, #00664c 72%, #119c78 100%);
+  box-shadow: inset 0 1px 2px #ffffffa0, 0 5px 10px #04785735;
+}
+
+.dentalos-ui .warning {
+  color: #805000;
+  background: linear-gradient(150deg, #fffdf4, #ffedb8);
+  border-color: #f5d27b;
+}
+
+.dentalos-ui .pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 6px 12px;
+  background: #d4f5e8;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.dentalos-ui .avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.dentalos-ui .spacer {
+  flex: 1;
+}
+
+.dentalos-ui h1,
+.dentalos-ui h2,
+.dentalos-ui p {
+  margin: 0;
+}
+
+.dentalos-ui h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dentalos-ui .heading p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.dentalos-ui.sidebar {
+  position: relative;
+  inset: auto;
+  width: 230px;
+  height: 100%;
+  flex: none;
+  background: radial-gradient(ellipse at 110% 90%, #159e80, transparent 55%), linear-gradient(145deg, #004a37, #006b54);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px;
+  overflow: auto;
+  z-index: 5;
+}
+
+.dentalos-ui .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  padding: 0 4px 28px;
+}
+
+.dentalos-ui .tooth {
+  font-size: 40px;
+  display: inline-flex;
+}
+
+.dentalos-ui .brand small,
+.dentalos-ui .clinic small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: white;
+  white-space: nowrap;
+}
+
+.dentalos-ui.sidebar nav {
+  display: grid;
+  gap: 7px;
+}
+
+.dentalos-ui .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  color: white;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 550;
+}
+
+.dentalos-ui .nav-item svg,
+.dentalos-ui .stat svg,
+.dentalos-ui .actions svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+
+.dentalos-ui .stat svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dentalos-ui .tooth svg {
+  width: 32px;
+  height: 32px;
+}
+
+.dentalos-ui .actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dentalos-ui .nav-item.active,
+.dentalos-ui .nav-item:hover {
+  background: linear-gradient(140deg, #ffffff36, #6ee7b745);
+  border-color: #b7f7e3aa;
+  box-shadow: inset 0 1px 2px #ffffff60, 0 4px 10px #003c3930;
+}
+
+.dentalos-ui .clinic {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 30px 10px 15px;
+  font-weight: 650;
+}
+
+.dentalos-ui .clinic .tooth svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dentalos-ui .subnav {
+  display: grid;
+  gap: 2px;
+  max-height: min(46vh, 380px);
+  margin: 2px 8px 8px;
+  overflow: auto;
+}
+
+.dentalos-ui .subnav button {
+  border: 0;
+  background: transparent;
+  color: white;
+  border-radius: 8px;
+  padding: 6px 10px 6px 36px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.dentalos-ui .subnav button:hover,
+.dentalos-ui .subnav button.active {
+  background: #ffffff24;
+}
+
+.dentalos-ui.sidebar.is-collapsed {
+  width: 76px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.dentalos-ui.sidebar.is-collapsed .brand div,
+.dentalos-ui.sidebar.is-collapsed .nav-item span,
+.dentalos-ui.sidebar.is-collapsed .clinic-copy,
+.dentalos-ui.sidebar.is-collapsed .subnav {
+  display: none;
+}
+
+.dentalos-ui.sidebar.is-collapsed .nav-item,
+.dentalos-ui.sidebar.is-collapsed .brand,
+.dentalos-ui.sidebar.is-collapsed .clinic {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 0;
+}
+
+.dentalos-ui.topbar {
+  height: 70px;
+  background: #ffffffd9;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 30;
+}
+
+.dentalos-ui.topbar strong {
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.dentalos-ui.topbar .avatar {
+  background: #047857;
+  color: white;
+  border: 0;
+}
+
+.dentalos-ui.workspace {
+  padding: 24px;
+  max-width: none;
+  margin: 0;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: radial-gradient(ellipse at 75% 15%, #d4eee8 0, transparent 45%), #f3f9f8;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dentalos-ui .doctor {
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dentalos-ui .stats > .stat {
+  width: 100%;
+}
+
+.dentalos-ui .heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.dentalos-ui .heading .primary {
+  min-height: 48px;
+  padding: 12px 22px;
+}
+
+.dentalos-ui .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.dentalos-ui .stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 18px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #ffffffdc, #e0f6f2a0);
+  border: 1px solid #fff;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  text-align: left;
+  color: var(--ink);
+}
+
+.dentalos-ui .stat .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  font-size: 23px;
+  box-shadow: 0 4px 9px #04785720;
+}
+
+.dentalos-ui .stat strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 4px;
+  color: #102322;
+}
+
+.dentalos-ui .stat:last-child .avatar {
+  background: #fff0c5;
+  color: #c27a00;
+}
+
+.dentalos-ui .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.dentalos-ui .toolbar input {
+  flex: 1;
+  min-width: 210px;
+  background: #ffffffd9;
+  color: var(--ink);
+}
+
+.dentalos-ui .directory {
+  border: 1px solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffffeb;
+  box-shadow: 0 10px 25px #065f4610;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.dentalos-ui .table-scroll {
+  overflow: auto;
+  flex: 1;
+}
+
+.dentalos-ui table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1120px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.dentalos-ui th {
+  background: #e5f5ef;
+  color: #064e3b;
+  font-weight: 650;
+  padding: 15px 12px;
+  white-space: nowrap;
+}
+
+.dentalos-ui td {
+  padding: 12px;
+  border-bottom: 1px solid #edf2f1;
+  vertical-align: middle;
+}
+
+.dentalos-ui tr:hover td {
+  background: #f3fbf8;
+}
+
+.dentalos-ui .person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 150px;
+}
+
+.dentalos-ui .person strong {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dentalos-ui .directory td:nth-child(3),
+.dentalos-ui .directory td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.dentalos-ui .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.dentalos-ui .patient-id {
+  color: #047857;
+  font-weight: 650;
+}
+
+.dentalos-ui .archived {
+  font-size: 10px;
+  background: #e7ecef;
+  border-radius: 8px;
+  padding: 2px 5px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.dentalos-ui .balance {
+  color: #dc1744;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dentalos-ui .settled {
+  color: #047857;
+}
+
+.dentalos-ui .alert {
+  color: #b91c3c;
+}
+
+.dentalos-ui .actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dentalos-ui .actions .glass {
+  padding: 7px;
+  min-height: 32px;
+  font-size: 12px;
+}
+
+.dentalos-ui .directory footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #eff8f6;
+  border-top: 1px solid var(--line);
+}
+
+.dentalos-ui .pagination {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dentalos-ui .pagination .glass {
+  min-height: 32px;
+  padding: 6px 12px;
+}
+
+@media (max-width: 1250px) {
+  .dentalos-ui.sidebar {
+    width: 190px;
+  }
+  .dentalos-ui .doctor {
+    display: none;
+  }
+  .dentalos-ui.workspace {
+    padding: 18px;
+  }
+  .dentalos-ui .stats {
+    gap: 10px;
+  }
+  .dentalos-ui .stat {
+    padding: 12px;
+  }
+  .dentalos-ui .heading h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 767px) {
+  .dentalos-ui.sidebar.desktop-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .dentalos-ui.topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .dentalos-ui.topbar select {
+    max-width: 180px;
+  }
+  .dentalos-ui.topbar .pill {
+    display: none;
+  }
+  .dentalos-ui .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dentalos-ui .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .dentalos-ui .toolbar > * {
+    flex: 1;
+  }
+  .dentalos-ui table {
+    min-width: 1000px;
+  }
+}
+
+@media (min-width: 768px) {
+  .dentalos-ui.sidebar.mobile-drawer {
+    display: none;
+  }
+}
+
+.dentalos-ui.sidebar.mobile-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  transform: translateX(-105%);
+  transition: transform 0.3s;
+}
+
+.dentalos-ui.sidebar.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+/* Match the Patients Directory reference screen. */
+
+.dentalos-ui.sidebar {
+  width: 220px;
+  padding: 20px 12px 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 108%, rgba(120, 230, 190, 0.55), transparent 46%),
+    radial-gradient(ellipse at 100% 92%, #2ebd8f, transparent 52%),
+    linear-gradient(180deg, #0e684d 0%, #0a5c44 42%, #128868 100%);
+}
+
+.dentalos-ui .sidebar-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 340px;
+  pointer-events: none;
+}
+
+.dentalos-ui.sidebar .brand,
+.dentalos-ui.sidebar nav,
+.dentalos-ui.sidebar .clinic {
+  position: relative;
+  z-index: 1;
+}
+
+.dentalos-ui.sidebar nav {
+  flex: 1;
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+  gap: 6px;
+}
+
+.dentalos-ui .brand {
+  gap: 10px;
+  padding: 0 10px 22px;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.dentalos-ui .brand small {
+  margin-top: 2px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.dentalos-ui .brand .tooth svg,
+.dentalos-ui .clinic .tooth svg {
+  width: 26px;
+  height: 26px;
+}
+
+.dentalos-ui .nav-item {
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.dentalos-ui .nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dentalos-ui .nav-item.active,
+.dentalos-ui .nav-item:hover {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.34), rgba(110, 231, 183, 0.42));
+  border-color: rgba(183, 247, 227, 0.7);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 60, 57, 0.18);
+}
+
+.dentalos-ui .clinic {
+  gap: 8px;
+  padding: 10px 8px 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dentalos-ui .clinic small {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.dentalos-ui.topbar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid #eef3f1;
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.dentalos-ui.topbar strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.dentalos-ui .menu-btn,
+.dentalos-ui .bell,
+.dentalos-ui .branch-pill,
+.dentalos-ui .role-pill,
+.dentalos-ui .user-chip {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #1e293b;
+  min-height: 36px;
+}
+
+.dentalos-ui .menu-btn,
+.dentalos-ui .bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+.dentalos-ui .menu-btn svg,
+.dentalos-ui .bell svg,
+.dentalos-ui .branch-pill svg,
+.dentalos-ui .user-chip svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dentalos-ui .bell {
+  position: relative;
+  border: 1px solid #e6eeea;
+  background: #fff;
+  color: #64748b;
+}
+
+.dentalos-ui .branch-pill,
+.dentalos-ui .role-pill,
+.dentalos-ui .user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 320px;
+  border: 1px solid #e6eeea;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.dentalos-ui .user-chip {
+  border-color: transparent;
+  padding-left: 4px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.dentalos-ui .branch-pill span,
+.dentalos-ui .user-chip .doctor {
+  display: inline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dentalos-ui .branch-pill svg:first-child {
+  color: #0b8a58;
+  flex: none;
+}
+
+.dentalos-ui.topbar .avatar {
+  width: 32px;
+  height: 32px;
+  background: #0b5c45;
+  color: #fff;
+  font-size: 11px;
+}
+
+.dentalos-ui.workspace {
+  position: relative;
+  background: #f4fbf8;
+  padding: 18px 20px 16px;
+}
+
+.dentalos-ui .scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 52%;
+  object-fit: cover;
+  object-position: 70% 20%;
+  opacity: 0.85;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+
+.dentalos-ui.workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(244, 251, 248, 0.2), rgba(244, 251, 248, 0.72) 48%, #f4fbf8 78%);
+}
+
+.dentalos-ui.workspace > :not(.scene) {
+  position: relative;
+  z-index: 1;
+}
+
+.dentalos-ui .heading {
+  margin-bottom: 14px;
+}
+
+.dentalos-ui h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.dentalos-ui .heading .pill {
+  margin-left: 8px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  background: #d9f5e6;
+  color: #0d8a5b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dentalos-ui .heading p {
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dentalos-ui .register {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #22b07a 0%, #0c8a60 55%, #067a54 100%);
+  color: #fff;
+  font-weight: 650;
+  box-shadow: 0 8px 16px rgba(6, 122, 84, 0.28);
+}
+
+.dentalos-ui .register svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dentalos-ui .stats {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dentalos-ui .stat {
+  min-height: 86px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(224, 246, 242, 0.72));
+}
+
+.dentalos-ui .stat .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e7f8ef;
+  color: #12a06a;
+  box-shadow: none;
+}
+
+.dentalos-ui .stat svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dentalos-ui .stat strong {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.dentalos-ui .stat:last-child {
+  background: #fff8f1;
+  border-color: #f6e7d4;
+}
+
+.dentalos-ui .stat:last-child .avatar {
+  background: #fff1dc;
+  color: #f5a524;
+}
+
+.dentalos-ui .stat:last-child strong {
+  color: #f5a524;
+}
+
+.dentalos-ui .toolbar {
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.dentalos-ui .toolbar .search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.dentalos-ui .toolbar .search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+  transform: translateY(-50%);
+}
+
+.dentalos-ui .toolbar input,
+.dentalos-ui .toolbar select {
+  min-height: 36px;
+  border: 1px solid #e7eeea;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #334155;
+}
+
+.dentalos-ui .toolbar .search input {
+  width: 100%;
+  padding-left: 34px;
+}
+
+.dentalos-ui .toolbar select {
+  width: auto;
+  max-width: 168px;
+  appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.dentalos-ui .dup,
+.dentalos-ui .linkish {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 500;
+  color: #475569;
+}
+
+.dentalos-ui .dup {
+  border-radius: 999px;
+  background: #ffe4e1;
+  padding: 0 12px;
+  color: #e23b55;
+  font-weight: 600;
+}
+
+.dentalos-ui .dup svg,
+.dentalos-ui .linkish svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dentalos-ui .directory {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+.dentalos-ui th {
+  background: #f3fbf7;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 12px;
+}
+
+.dentalos-ui td {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.dentalos-ui tr:hover td {
+  background: #f7fdf9;
+}
+
+.dentalos-ui .check {
+  width: 36px;
+  padding-right: 0;
+}
+
+.dentalos-ui .check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0b8a58;
+}
+
+.dentalos-ui .person .avatar {
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  background: #e7f8ef;
+  color: #0b6b45;
+  font-size: 11px;
+}
+
+.dentalos-ui .person .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dentalos-ui .patient-id {
+  display: block;
+  margin-top: 1px;
+  color: #0d8a5b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dentalos-ui .with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dentalos-ui .with-icon svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #94a3b8;
+}
+
+.dentalos-ui .alert,
+.dentalos-ui .alert svg {
+  color: #e11d48;
+}
+
+.dentalos-ui .sub {
+  color: #64748b;
+}
+
+.dentalos-ui .balance {
+  color: #e11d48;
+  font-size: 13px;
+}
+
+.dentalos-ui td.settled {
+  color: #16a34a;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dentalos-ui td.settled i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.dentalos-ui .actions .icon,
+.dentalos-ui .actions .summary,
+.dentalos-ui .page-btn {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: 28px;
+}
+
+.dentalos-ui .actions .icon {
+  display: inline-flex;
+  width: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.dentalos-ui .actions .icon svg,
+.dentalos-ui .actions .summary svg,
+.dentalos-ui .page-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dentalos-ui .actions .view { color: #12915f; }
+.dentalos-ui .actions .edit { color: #3b82f6; }
+.dentalos-ui .actions .pass { color: #7c3aed; }
+.dentalos-ui .actions .print { color: #64748b; }
+
+.dentalos-ui .actions .summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  border-radius: 6px;
+  background: #12845f;
+  padding: 0 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dentalos-ui .directory footer {
+  background: #fff;
+  padding: 10px 16px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dentalos-ui .page-btn {
+  width: 28px;
+  border: 1px solid #e6eeea;
+  border-radius: 6px;
+  background: #fff;
+  color: #64748b;
+  padding: 0;
+}
+
+.dentalos-ui .page-num {
+  display: inline-flex;
+  min-width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #12845f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
