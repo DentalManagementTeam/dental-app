@@ -1,0 +1,6 @@
+{
+  "name": "DentFlow - Dental Clinic Management System",
+  "description": "Comprehensive, multi-branch dental clinic management system with interactive odontogram charting, clinical encounters, treatment planning, scheduling, billing, and patient records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

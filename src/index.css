@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+.dms-dir-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.8'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+}
+
+@layer utilities {
+  .grid-cols-16 {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logoPulseGlow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 14px rgba(5, 130, 93, 0.28);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 26px rgba(5, 130, 93, 0.45);
+  }
+}
+
+@keyframes sparkleSpin {
+  0% {
+    transform: rotate(0deg) scale(0.9);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.9);
+  }
+}
+
+.animate-logo-pulse {
+  animation: logoPulseGlow 3.5s ease-in-out infinite;
+}
+
+.animate-sparkle-spin {
+  animation: sparkleSpin 5s linear infinite;
+}
+
+/* User Reference Emerald Jade Gradient - Lighter, Fresh Light Green Tone */
+.drawer-header-gradient {
+  background: linear-gradient(180deg, #74D293 0%, #59C27B 40%, #42B066 75%, #349E57 100%);
+  border-top: 3px solid #D6F5E3;
+  color: #ffffff;
+}
+
+.drawer-btn-gradient {
+  background: linear-gradient(180deg, #52B573 0%, #3DA260 50%, #257D49 100%);
+  color: #ffffff;
+  border: 1px solid #257D49;
+  transition: all 0.15s ease-in-out;
+}
+
+.drawer-btn-gradient:hover {
+  background: linear-gradient(180deg, #62C483 0%, #47B06B 50%, #2E8D53 100%);
+  box-shadow: 0 4px 12px rgba(37, 125, 73, 0.25);
+}
+
+.drawer-badge-emerald {
+  background-color: #EAF4EE;
+  color: #1E6942;
+  border: 1px solid #B8DCB8;
+}
+
+/* Clean semi-flat buttons with user's specified color #009689 (image_3f1dd9e2.png) */
+.btn-user-green,
+.btn-glossy-pill-green {
+  background-color: #009689;
+  color: #ffffff;
+  border: 1px solid #007e73;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.25;
+  padding: 3.5px 10px;
+  box-shadow: 0 1px 2px rgba(0, 150, 137, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-user-green:hover,
+.btn-glossy-pill-green:hover {
+  background-color: #00ab9c;
+  border-color: #008f83;
+  box-shadow: 0 2px 4px rgba(0, 150, 137, 0.35);
+  transform: translateY(-0.5px);
+}
+
+.btn-user-green:active,
+.btn-glossy-pill-green:active {
+  background-color: #007e73;
+  border-color: #00685e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  transform: translateY(0.5px);
+}
+
+/* Semi-Flat Clean Red Button for Delete */
+.btn-user-red,
+.btn-glossy-pill-red {
+  background: #ffe4e6;
+  color: #e11d48;
+  border: 1px solid #fda4af;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.25;
+  padding: 3.5px 10px;
+  box-shadow: 0 1px 2px rgba(225, 29, 72, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-user-red:hover,
+.btn-glossy-pill-red:hover {
+  background: #fecdd3;
+  color: #be123c;
+  border-color: #fb7185;
+  box-shadow: 0 2px 4px rgba(225, 29, 72, 0.12);
+  transform: translateY(-0.5px);
+}
+
+.btn-user-red:active,
+.btn-glossy-pill-red:active {
+  background: #fda4af;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  transform: translateY(0.5px);
+}
+
+#add-patient-form input:not([type="file"]):not([type="checkbox"]):not([readonly]):focus,
+#edit-patient-form input:not([type="file"]):not([type="checkbox"]):not([readonly]):focus,
+#add-patient-form select:focus,
+#edit-patient-form select:focus {
+  background-color: #ffff95;
+  border-color: #e4e45a;
+  outline: none;
+}
+
+@media print {
+  body:has(#patient-id-card-sheet) #root {
+    display: none !important;
+  }
+
+  body:has(#patient-id-card-sheet) {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .id-card-print-root,
+  .id-card-print-root > div,
+  .id-card-print-root .id-card-print-panel {
+    position: static !important;
+    inset: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #patient-id-card-sheet {
+    display: flex !important;
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 8mm;
+    margin: 0;
+    padding: 8mm;
+    background: #fff !important;
+  }
+}
+
+
+
+
+

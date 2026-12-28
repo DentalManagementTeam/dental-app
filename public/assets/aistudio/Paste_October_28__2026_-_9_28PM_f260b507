@@ -1,0 +1,1732 @@
+# MASTER PROMPT: Build a Complete, Advanced Dental Clinic Management System
+
+## 1. Project Overview
+
+Act as a Senior Software Architect, Senior React Developer, Senior ASP.NET Core Developer, UI/UX Designer, Database Architect, Security Engineer, and QA Automation Engineer.
+
+I need you to design and develop a **complete, production-ready, modern Dental Clinic Management System (DCMS)** for individual dental clinics and multi-branch dental organizations.
+
+The system must provide a complete end-to-end workflow for managing patients, dentists, appointments, dental examinations, odontograms, treatment plans, clinical records, prescriptions, billing, insurance, inventory, dental laboratories, staff, and business analytics.
+
+This must be a fully functional software application, not just a UI prototype or a dashboard with static data.
+
+### Required technology stack
+
+**Frontend**
+- React with TypeScript.
+- Vite for development and build tooling.
+- Material UI (MUI) for accessible, consistent UI components.
+- Tailwind CSS where appropriate for supplementary styling.
+- React Router for navigation.
+- TanStack Query for API data fetching, caching, and synchronization.
+- React Hook Form with Zod for form validation.
+- A suitable charting library for analytics.
+- SignalR for real-time updates where needed.
+- Progressive Web App (PWA) capabilities for mobile-friendly access, where appropriate.
+
+**Backend**
+- ASP.NET Core Web API using a currently supported .NET LTS version.
+- C# with clean, maintainable architecture.
+- Entity Framework Core for database access and migrations.
+- SQL Server as the primary relational database.
+- ASP.NET Core Identity for user management.
+- Role-based and permission-based authorization.
+- JWT or secure cookie-based authentication, selected according to the deployment architecture.
+- SignalR for real-time notifications.
+- Background jobs for reminders, scheduled reports, and asynchronous tasks.
+- OpenAPI/Swagger for API documentation.
+
+**Testing and deployment**
+- Frontend unit and component tests.
+- Backend unit and integration tests.
+- End-to-end testing with Playwright.
+- Docker support.
+- CI/CD pipeline configuration.
+- Structured logging, monitoring, health checks, and centralized error handling.
+
+Use stable, compatible library versions. Keep secrets, database credentials, API keys, and production configuration outside source control.
+
+## 2. Design Goals and User Experience
+
+Create a premium, modern, clean, and professional dental software interface.
+
+The application should feel like a commercial healthcare SaaS product rather than a generic admin template.
+
+### Visual direction
+
+- Use a predominantly white background with a sophisticated navy, teal, and light-blue palette.
+- Use subtle shadows, rounded cards, clean typography, and consistent spacing.
+- Use a professional sidebar with recognizable icons and collapsible navigation.
+- Use meaningful visual indicators for appointment status, payment status, treatment status, and patient alerts.
+- Include loading skeletons, empty states, error states, confirmation dialogs, and success messages.
+- Use tables with search, sorting, filtering, pagination, column visibility, and responsive layouts.
+- Use drawers or modals for quick actions and dedicated pages for complex workflows.
+- Support light mode and dark mode.
+- Ensure accessibility, keyboard navigation, readable contrast, and appropriate form labels.
+
+### Responsive design requirements
+
+The application must work on desktop computers, laptops, tablets, and mobile phones.
+
+**Desktop**
+- Persistent sidebar.
+- Multi-column dashboards.
+- Advanced data tables.
+- Detailed patient charting and clinical workspaces.
+
+**Tablet**
+- Collapsible navigation.
+- Responsive grids.
+- Touch-friendly clinical forms.
+- Efficient chairside workflows.
+
+**Mobile**
+- Compact navigation or bottom navigation for frequently used functions.
+- Cards instead of excessively wide tables.
+- Responsive appointment calendars.
+- Mobile-friendly patient registration and search.
+- Touch-friendly dental charting.
+- Sticky primary action buttons where appropriate.
+- Camera or file upload support for clinical images and documents.
+- Fast access to today's appointments, patient summaries, and treatment records.
+
+Do not simply shrink the desktop UI. Design responsive experiences appropriate to each screen size.
+
+## 3. Authentication, Users, Roles, and Permissions
+
+Implement a complete authentication and authorization system.
+
+### Authentication features
+
+- Login and logout.
+- Forgot password and secure password reset.
+- Change password.
+- Email verification where required.
+- Multi-factor authentication support.
+- Session expiration and secure token handling.
+- Login history and failed-login monitoring.
+- Optional single sign-on integration.
+- User account activation and deactivation.
+
+### Roles
+
+Provide configurable roles such as:
+
+1. Super Administrator.
+2. Clinic Owner.
+3. Branch Administrator.
+4. Receptionist.
+5. Dentist.
+6. Dental Surgeon or Specialist.
+7. Dental Assistant.
+8. Dental Hygienist.
+9. Dental Nurse.
+10. Cashier or Billing Officer.
+11. Accountant.
+12. Pharmacist or Pharmacy Officer.
+13. Inventory Manager.
+14. Laboratory Technician.
+15. Insurance Coordinator.
+16. HR Manager.
+17. Auditor or Read-Only User.
+
+### Permission management
+
+Implement granular permissions for viewing, creating, editing, approving, deleting, exporting, printing, and managing records.
+
+Examples:
+- Receptionists can register patients and manage appointments without unrestricted access to clinical notes.
+- Dentists can access authorized patient clinical records and document treatment.
+- Cashiers can process payments and issue receipts but cannot modify signed clinical notes.
+- Inventory users can manage stock but cannot access unrelated confidential clinical information.
+- Administrators can manage configuration but should not automatically receive unrestricted clinical access.
+
+Apply authorization in the backend API, not just by hiding frontend buttons.
+
+## 4. Dashboard and Operational Overview
+
+Build a configurable dashboard with real database-driven information.
+
+### Dashboard widgets
+
+- Total registered patients.
+- New patients today, this week, and this month.
+- Today's appointments.
+- Waiting patients.
+- Patients currently in the treatment area.
+- Completed appointments.
+- Cancelled and missed appointments.
+- Available dentists.
+- Chair and treatment-room utilization.
+- Revenue collected today.
+- Outstanding patient balances.
+- Pending insurance claims.
+- Treatment plans awaiting approval.
+- Treatments scheduled for follow-up.
+- Low-stock and expiring dental supplies.
+- Pending laboratory cases.
+- Upcoming patient recalls.
+
+### Visualizations
+
+- Daily, weekly, and monthly revenue trends.
+- Appointment status distribution.
+- Patient acquisition trends.
+- Treatment category distribution.
+- Dentist productivity.
+- Payment method distribution.
+- Outstanding balances.
+- Inventory consumption.
+- Branch-level performance.
+
+Include date filters, branch filters, dentist filters, and appropriate permission-based visibility.
+
+Dashboard metrics must be calculated from actual database records. Do not hardcode production statistics.
+
+## 5. Patient Management
+
+Implement a complete patient registration and management module.
+
+### Patient registration fields
+
+- Automatically generated patient number.
+- First name.
+- Middle name.
+- Last name.
+- Preferred name.
+- Date of birth.
+- Calculated age.
+- Sex or gender fields appropriate to the clinic's requirements.
+- Nationality.
+- National identification or passport number, where necessary.
+- Contact number.
+- Alternative contact number.
+- Email address.
+- Residential address.
+- City, district, and postal code.
+- Emergency contact name and phone number.
+- Guardian information for minors.
+- Preferred language.
+- Patient registration date.
+- Referral source.
+- Assigned dentist.
+- Patient category.
+- Insurance provider and membership details, if applicable.
+- Profile photograph, optional.
+- Consent and privacy preferences.
+- Communication preferences.
+- Active, inactive, or archived status.
+
+### Patient management features
+
+- Register, view, edit, and archive patients.
+- Search by patient number, name, phone number, or other authorized identifiers.
+- Detect possible duplicate patients.
+- Merge duplicate records only through a controlled, auditable workflow.
+- Import and export patient data with appropriate permissions.
+- Print patient registration forms.
+- Print patient identification cards if required.
+- Record patient communication history.
+- Maintain patient documents and attachments.
+- Track registration and modification history.
+
+### Patient profile workspace
+
+Create a detailed patient profile with tabs:
+
+1. Overview.
+2. Personal Information.
+3. Medical History.
+4. Dental History.
+5. Dental Chart.
+6. Clinical Notes.
+7. Appointments.
+8. Treatment Plans.
+9. Procedures and Treatments.
+10. Prescriptions.
+11. Imaging and X-rays.
+12. Laboratory Orders.
+13. Billing and Payments.
+14. Insurance.
+15. Documents.
+16. Consent Forms.
+17. Follow-ups and Recalls.
+18. Communication History.
+19. Audit History.
+
+Display relevant allergies, medical alerts, outstanding balances, and upcoming appointments prominently.
+
+## 6. Appointment and Scheduling Management
+
+Build a complete appointment scheduling system.
+
+### Appointment booking fields
+
+- Appointment number.
+- Patient.
+- Dentist or specialist.
+- Branch.
+- Treatment room or dental chair.
+- Appointment date.
+- Start time and end time.
+- Appointment type.
+- Reason for visit.
+- Expected duration.
+- Priority.
+- Referral source.
+- Notes.
+- Booking channel.
+- Appointment status.
+
+### Appointment types
+
+- New patient consultation.
+- Dental examination.
+- Routine checkup.
+- Scaling and polishing.
+- Dental filling.
+- Root canal treatment.
+- Tooth extraction.
+- Crown and bridge.
+- Implant consultation.
+- Orthodontic consultation.
+- Orthodontic adjustment.
+- Denture fitting.
+- Emergency dental visit.
+- Follow-up visit.
+- Other configurable appointment types.
+
+### Scheduling interface
+
+Implement:
+- Day, week, month, and agenda views.
+- Dentist-specific calendars.
+- Branch-specific calendars.
+- Treatment-room calendars.
+- Color-coded appointment statuses.
+- Drag-and-drop rescheduling with validation.
+- Quick booking from the calendar.
+- Waiting lists.
+- Recurring appointments when appropriate.
+- Appointment cancellation and rescheduling reasons.
+- Walk-in patient registration.
+- Emergency appointment prioritization.
+- Chair availability management.
+
+### Scheduling rules
+
+- Prevent conflicting appointments for the same dentist or chair.
+- Respect dentist working hours, leave, breaks, and holidays.
+- Support configurable treatment durations.
+- Validate scheduling rules on the server.
+- Support configurable buffer times between procedures.
+- Prevent double booking unless an authorized override policy explicitly permits it.
+- Record all booking changes.
+
+### Patient notifications
+
+Provide configurable notification templates for:
+- Appointment confirmation.
+- Upcoming appointment reminders.
+- Appointment changes.
+- Cancellation notices.
+- Follow-up reminders.
+- Recall reminders.
+- Missed appointments.
+
+Support email and SMS integrations through configurable providers, with WhatsApp integration where an approved provider is available. Include delivery status, retry handling, consent checks, and notification history.
+
+## 7. Dental Charting and Odontogram
+
+This is one of the most important modules. Implement a visually accurate, interactive dental chart suitable for real clinical use.
+
+### Tooth numbering systems
+
+Support:
+- FDI World Dental Federation notation.
+- Universal numbering system.
+- Palmer notation where appropriate.
+
+Allow the clinic to configure its preferred numbering system.
+
+### Dental chart interface
+
+Display upper and lower arches with permanent and primary teeth as appropriate.
+
+Each tooth must be selectable. Each tooth should provide access to its surfaces and relevant clinical details.
+
+Support clinically appropriate tooth conditions and findings such as:
+
+- Healthy.
+- Caries.
+- Existing restoration.
+- Missing tooth.
+- Extracted tooth.
+- Planned extraction.
+- Root canal completed.
+- Root canal required.
+- Crown.
+- Bridge abutment.
+- Implant.
+- Fracture.
+- Mobility.
+- Impacted tooth.
+- Partially erupted tooth.
+- Sealant.
+- Temporary restoration.
+- Other configurable findings.
+
+Support tooth surfaces such as mesial, distal, occlusal, buccal, lingual, and incisal, depending on tooth type and notation.
+
+### Charting behavior
+
+- Click a tooth to open a detail panel.
+- Select individual tooth surfaces.
+- Record existing conditions separately from planned treatments.
+- Record completed procedures separately from proposed procedures.
+- Display conditions using a consistent legend and accessible colors or symbols.
+- Allow dentists to add clinical notes and attachments.
+- Record charting date, clinician, and encounter.
+- Maintain a complete chart history.
+- Display previous chart states without overwriting historical records.
+- Support treatment-plan overlays.
+- Support print-ready odontograms.
+
+### Important clinical requirement
+
+Do not represent a tooth as having only one status. A tooth may have multiple findings and procedures affecting different surfaces.
+
+Use a normalized clinical data model that supports multiple findings, tooth surfaces, historical observations, planned treatments, and completed procedures.
+
+Validate the chart's visual accuracy, numbering, and clinical terminology with qualified dental professionals before production deployment.
+
+## 8. Medical History and Dental Examination
+
+### Medical history
+
+Capture:
+- Existing medical conditions.
+- Previous surgeries.
+- Current medications.
+- Medication allergies.
+- Other relevant allergies.
+- Bleeding disorders.
+- Diabetes history.
+- Cardiovascular history.
+- Pregnancy-related information where clinically relevant.
+- Infectious disease information where legally and clinically appropriate.
+- Previous anesthesia or sedation complications.
+- Relevant family history.
+- Smoking and tobacco history.
+- Alcohol use where clinically appropriate.
+- Previous dental procedures.
+- Previous dental complications.
+
+Use configurable questions and conditional fields.
+
+Flag clinically significant information, such as documented medication allergies, for dentist review.
+
+### Dental examination
+
+Include:
+- Chief complaint.
+- History of present illness.
+- Pain location and severity.
+- Pain duration.
+- Oral hygiene status.
+- Extraoral examination.
+- Intraoral examination.
+- Gum and periodontal assessment.
+- Tooth mobility.
+- Gingival bleeding.
+- Plaque and calculus.
+- Occlusion.
+- Temporomandibular joint findings.
+- Soft tissue findings.
+- Tooth-specific findings.
+- Clinical diagnosis.
+- Differential diagnosis, when relevant.
+- Recommended investigations.
+- Clinical notes.
+- Dentist assessment.
+- Follow-up recommendations.
+
+Support structured fields and free-text documentation.
+
+Include configurable periodontal charting with pocket depth, gingival recession, bleeding on probing, and other relevant measurements.
+
+Provide autosave drafts, validation, and signed clinical records. Signed notes must not be silently overwritten; corrections should use an auditable amendment process.
+
+## 9. Treatment Planning and Procedure Management
+
+Create a comprehensive treatment planning workflow.
+
+### Treatment plan fields
+
+- Treatment plan number.
+- Patient.
+- Treating dentist.
+- Related clinical encounter.
+- Diagnosis.
+- Tooth or teeth involved.
+- Tooth surfaces.
+- Procedure code.
+- Procedure name.
+- Description.
+- Priority.
+- Estimated duration.
+- Unit price.
+- Quantity.
+- Discount.
+- Tax, where applicable.
+- Estimated total.
+- Insurance estimate.
+- Patient responsibility estimate.
+- Planned appointment.
+- Treatment status.
+
+### Treatment plan statuses
+
+- Draft.
+- Awaiting review.
+- Presented to patient.
+- Awaiting consent.
+- Approved.
+- Partially approved.
+- Scheduled.
+- In progress.
+- Completed.
+- On hold.
+- Cancelled.
+- Declined.
+
+### Treatment planning workflow
+
+1. Dentist examines the patient.
+2. Dentist records diagnoses and chart findings.
+3. Dentist adds proposed procedures.
+4. The system calculates estimated costs.
+5. The dentist discusses treatment options with the patient.
+6. The patient records consent or rejection.
+7. Approved treatments are scheduled.
+8. The dentist records the procedure performed.
+9. Completed procedures update the patient's clinical history and dental chart appropriately.
+10. The billing module receives the billable procedure.
+11. Follow-up appointments are created when needed.
+
+Support phased treatment plans, multiple alternatives, partial approvals, and treatment-plan version history.
+
+Never automatically mark a procedure as completed merely because it was approved, scheduled, or billed.
+
+## 10. Clinical Encounters and Treatment Records
+
+Every patient visit should have a dedicated clinical encounter.
+
+### Encounter fields
+
+- Encounter number.
+- Patient.
+- Dentist.
+- Appointment reference.
+- Visit date and time.
+- Visit type.
+- Chief complaint.
+- Medical history review.
+- Examination findings.
+- Diagnoses.
+- Treatment performed.
+- Anesthesia or sedation details where applicable.
+- Materials used.
+- Medication prescribed.
+- Procedure notes.
+- Post-treatment instructions.
+- Consent references.
+- Follow-up recommendations.
+- Encounter status.
+
+### Encounter lifecycle
+
+- Scheduled.
+- Checked in.
+- Waiting.
+- In consultation.
+- Treatment in progress.
+- Awaiting completion.
+- Completed.
+- Cancelled or no-show, where applicable.
+
+Provide a chairside interface optimized for dentists and assistants.
+
+Support procedure-specific templates and configurable clinical documentation.
+
+Maintain links between encounters, diagnoses, chart findings, treatment plans, prescriptions, invoices, and follow-up appointments.
+
+## 11. Prescription and Medication Management
+
+Implement a prescription module with:
+
+- Prescription number.
+- Patient.
+- Prescribing dentist.
+- Encounter.
+- Medication name.
+- Generic name.
+- Strength.
+- Dosage form.
+- Dose.
+- Route.
+- Frequency.
+- Duration.
+- Quantity.
+- Refill instructions where legally permitted.
+- Special instructions.
+- Pharmacy details where applicable.
+- Prescription date.
+- Prescription status.
+
+### Prescription features
+
+- Search a configurable medication catalog.
+- Support generic and brand names.
+- Include allergy warnings.
+- Provide interaction checking through an appropriate verified clinical database integration, where available.
+- Provide duplicate-therapy warnings where supported.
+- Generate printable prescriptions.
+- Maintain prescription history.
+- Support electronic prescribing only through compliant integrations.
+- Track prescription cancellation and amendment history.
+
+Do not generate unsafe medication recommendations automatically. The prescribing clinician must review and authorize prescriptions.
+
+## 12. Dental Imaging and Document Management
+
+Create a clinical imaging and document module.
+
+### Supported documents
+
+- Dental X-rays.
+- Panoramic radiographs.
+- Periapical images.
+- Bitewing images.
+- CBCT scans and related files.
+- Intraoral photographs.
+- Before-and-after treatment images.
+- Laboratory reports.
+- Referral letters.
+- Consent forms.
+- Medical reports.
+- External documents.
+
+### Features
+
+- Upload and securely store files.
+- Associate files with patients, teeth, encounters, and procedures.
+- Add image metadata and clinical descriptions.
+- Record capture date and uploader.
+- Provide image previews and zoom.
+- Support annotations where appropriate.
+- Maintain previous versions and upload history.
+- Configure file size and permitted file types.
+- Scan uploads for malware.
+- Use secure access controls and expiring download links.
+
+For advanced imaging, design for future integration with DICOM-compatible imaging systems or dental imaging software.
+
+Do not store large clinical images directly in ordinary relational database fields unless a specific technical requirement justifies it. Store file metadata in SQL Server and the files in protected object storage or another secure storage system.
+
+## 13. Billing, Invoicing, and Payments
+
+Build a complete dental billing system.
+
+### Billing features
+
+- Generate invoices for completed billable services.
+- Support deposits and advance payments.
+- Support partial payments.
+- Support multiple invoices per patient.
+- Support discounts with authorization rules.
+- Support configurable tax rules.
+- Support refunds and credit notes.
+- Support outstanding balances.
+- Support payment allocations.
+- Support payment plans and installment schedules.
+- Generate receipts.
+- Maintain a financial transaction history.
+- Support invoice cancellation through controlled reversal workflows.
+- Prevent unauthorized modifications to finalized invoices.
+
+### Payment methods
+
+- Cash.
+- Debit or credit card.
+- Bank transfer.
+- Online payment gateway.
+- Insurance payment.
+- Other configurable methods.
+
+### Invoice fields
+
+- Invoice number.
+- Patient.
+- Branch.
+- Related encounter.
+- Treatment or procedure lines.
+- Unit price.
+- Quantity.
+- Discount.
+- Tax.
+- Total.
+- Amount paid.
+- Outstanding amount.
+- Payment due date.
+- Invoice status.
+
+### Payment workflow
+
+1. A billable service is recorded.
+2. An invoice is generated or prepared for review.
+3. Authorized discounts and adjustments are applied.
+4. The invoice is finalized.
+5. A payment is recorded.
+6. The payment is allocated to the appropriate invoice.
+7. A receipt is generated.
+8. The outstanding balance is recalculated.
+9. Refunds and reversals are recorded as separate auditable transactions.
+
+Use decimal types for monetary values. Never use floating-point types for financial calculations.
+
+Implement transaction-safe payment processing and idempotency controls to avoid duplicate payment recording.
+
+## 14. Insurance and Claims Management
+
+Support configurable insurance providers and dental benefit plans.
+
+### Features
+
+- Insurance provider management.
+- Patient policy details.
+- Member and policy numbers.
+- Coverage effective dates.
+- Annual maximums.
+- Deductibles.
+- Procedure-specific coverage.
+- Preauthorization requests.
+- Claim submission tracking.
+- Claim attachments.
+- Claim status.
+- Approved amount.
+- Rejected amount.
+- Patient responsibility.
+- Payment reconciliation.
+- Rejection reasons.
+- Resubmission history.
+
+Insurance estimates must be clearly separated from confirmed coverage and actual payments.
+
+Design provider-specific integration interfaces for future integrations. Do not assume every insurer supports a common API or electronic claim format.
+
+## 15. Inventory and Dental Supplies Management
+
+Build a dedicated dental inventory module.
+
+### Inventory categories
+
+- Dental instruments.
+- Composite and restorative materials.
+- Local anesthetics.
+- Needles and syringes.
+- Gloves and masks.
+- Sterilization supplies.
+- Endodontic materials.
+- Implant components.
+- Orthodontic materials.
+- Crowns and prosthetic supplies.
+- Impression materials.
+- Cleaning and disinfecting products.
+- General clinic supplies.
+
+### Inventory features
+
+- Product catalog.
+- SKU and barcode.
+- Supplier.
+- Manufacturer.
+- Batch and lot numbers.
+- Expiration dates.
+- Purchase price.
+- Selling price where relevant.
+- Available quantity.
+- Minimum stock level.
+- Reorder level.
+- Storage location.
+- Branch and warehouse.
+- Stock adjustments.
+- Stock transfers.
+- Purchase orders.
+- Goods received.
+- Supplier invoices.
+- Returns.
+- Stock valuation.
+- Expiry alerts.
+- Low-stock alerts.
+- Consumption reports.
+
+### Clinical stock consumption
+
+Allow configurable procedure-to-material associations.
+
+When a procedure is completed, record actual material usage where the clinic workflow supports it. Do not deduct planned material quantities before treatment is actually performed.
+
+Maintain a traceable stock movement ledger.
+
+For applicable medical devices and products, support batch traceability and expiry controls.
+
+## 16. Sterilization and Instrument Tracking
+
+Provide a sterilization management module suitable for a dental clinic.
+
+Features:
+- Instrument inventory.
+- Instrument sets and trays.
+- Sterilization cycle records.
+- Equipment identification.
+- Cycle date and time.
+- Operator.
+- Cycle parameters.
+- Monitoring results.
+- Biological and chemical indicator records where applicable.
+- Load identification.
+- Release status.
+- Failed-cycle handling.
+- Instrument tracking.
+- Maintenance schedules.
+- Equipment calibration.
+- Audit history.
+
+Where required, support links between instrument sets, sterilization cycles, and clinical encounters.
+
+Use configurable protocols aligned with applicable local infection-prevention requirements. The system must not treat an unverified or failed sterilization cycle as successful.
+
+## 17. Dental Laboratory Management
+
+Create a laboratory case management module for crowns, bridges, dentures, orthodontic appliances, implants, and other dental laboratory work.
+
+### Case fields
+
+- Laboratory case number.
+- Patient.
+- Dentist.
+- Related treatment plan.
+- Related teeth.
+- Appliance or restoration type.
+- Material.
+- Shade.
+- Impression or scan date.
+- Laboratory provider.
+- Dispatch date.
+- Expected completion date.
+- Actual completion date.
+- Cost.
+- Status.
+- Notes.
+- Attachments.
+
+### Workflow
+
+- Case created.
+- Design or specification confirmed.
+- Sent to laboratory.
+- Received by laboratory.
+- In production.
+- Quality review.
+- Ready for delivery.
+- Received at clinic.
+- Fitted or delivered to patient.
+- Remake or adjustment requested.
+- Closed.
+
+Support laboratory communication, due-date alerts, case history, and cost tracking.
+
+## 18. Dental Referral Management
+
+Support internal and external referrals.
+
+Features:
+- Referral number.
+- Referring dentist.
+- Receiving specialist or provider.
+- Patient.
+- Reason for referral.
+- Relevant diagnosis.
+- Tooth or treatment details.
+- Referral priority.
+- Referral date.
+- Requested service.
+- Supporting documents.
+- Referral status.
+- Appointment outcome.
+- Specialist report.
+- Follow-up recommendations.
+
+Support referral letters, specialist responses, and tracking of outstanding referrals.
+
+## 19. Follow-ups, Recalls, and Preventive Care
+
+Create an automated recall and follow-up module.
+
+Features:
+- Treatment follow-up scheduling.
+- Post-operative follow-up.
+- Routine checkup recalls.
+- Periodontal maintenance recalls.
+- Orthodontic adjustment reminders.
+- Implant follow-up.
+- Missed appointment recovery.
+- Overdue treatment alerts.
+- Patient recall history.
+
+Allow dentists to configure follow-up intervals according to clinical needs.
+
+Use configurable communication templates and patient consent preferences.
+
+Do not send unnecessary or inappropriate messages to patients who have opted out of nonessential communications.
+
+## 20. Staff, Dentist, and Clinic Management
+
+### Dentist management
+
+- Dentist profile.
+- Qualifications.
+- Registration or license details where applicable.
+- Specialization.
+- Contact details.
+- Branch assignments.
+- Working days.
+- Working hours.
+- Break times.
+- Leave schedules.
+- Appointment duration defaults.
+- Treatment permissions.
+- Consultation fees.
+- Commission rules, if applicable.
+- Availability status.
+
+### Staff management
+
+- Staff profiles.
+- Job roles.
+- Departments.
+- Branch assignments.
+- Work schedules.
+- Leave management.
+- Attendance.
+- Basic payroll integration.
+- Staff documents.
+- Performance reporting.
+- Account access management.
+
+Restrict sensitive HR and payroll data to authorized roles.
+
+## 21. Multi-Branch Management
+
+Design the system to support both single-clinic and multi-branch operations.
+
+Features:
+- Multiple clinic branches.
+- Branch-specific working hours.
+- Branch-specific dentists and chairs.
+- Branch-level patient records with authorized cross-branch access.
+- Branch-specific prices where configured.
+- Separate inventory locations.
+- Stock transfers.
+- Branch-level billing and financial reports.
+- Centralized administration.
+- Consolidated management reports.
+- Branch-level permissions.
+- Configurable branch settings.
+
+Every business record must be associated with the correct clinic or tenant context.
+
+If implementing multi-tenant SaaS, enforce tenant isolation at the backend and database access layers. Never rely solely on frontend filtering.
+
+## 22. Reports and Business Analytics
+
+Provide comprehensive reports with date filters, branch filters, dentist filters, and export options subject to permissions.
+
+### Patient reports
+
+- New registrations.
+- Active and inactive patients.
+- Patient demographics.
+- Patient retention.
+- Referral source analysis.
+
+### Appointment reports
+
+- Daily appointment schedule.
+- Completed appointments.
+- Cancellations.
+- No-show rates.
+- Dentist utilization.
+- Chair utilization.
+- Average waiting time.
+
+### Clinical reports
+
+- Procedures performed.
+- Treatment plans by status.
+- Outstanding treatment plans.
+- Common procedure categories.
+- Follow-up completion.
+- Referral outcomes.
+
+### Financial reports
+
+- Revenue by date.
+- Revenue by dentist.
+- Revenue by branch.
+- Revenue by procedure.
+- Payment methods.
+- Outstanding invoices.
+- Refunds and credit notes.
+- Discounts.
+- Insurance receivables.
+- Cashier closing summaries.
+
+### Inventory reports
+
+- Current stock.
+- Stock movement.
+- Low-stock products.
+- Expiring products.
+- Expired stock.
+- Purchase history.
+- Material consumption.
+- Supplier performance.
+- Inventory valuation.
+
+### Reporting requirements
+
+- Use correct date ranges and time zones.
+- Distinguish invoiced revenue, collected payments, refunds, and outstanding receivables.
+- Avoid double counting.
+- Use server-side filtering and pagination for large datasets.
+- Provide CSV, Excel, and PDF exports where appropriate.
+- Record sensitive report exports in the audit log.
+
+## 23. Notifications and Communication Center
+
+Build a centralized notification service.
+
+### Notification events
+
+- Appointment created.
+- Appointment confirmed.
+- Appointment rescheduled.
+- Appointment cancelled.
+- Upcoming appointment.
+- Missed appointment.
+- Treatment plan awaiting approval.
+- Follow-up due.
+- Prescription issued.
+- Laboratory case overdue.
+- Low inventory.
+- Expiring stock.
+- Invoice outstanding.
+- Payment received.
+- Insurance claim updated.
+- Staff schedule change.
+
+Provide:
+- In-app notifications.
+- Email integration.
+- SMS integration.
+- WhatsApp integration through a supported provider.
+- User notification preferences.
+- Delivery logs.
+- Retry mechanisms.
+- Template management.
+- Notification history.
+- Role-based notification routing.
+
+Use background processing for asynchronous delivery. Prevent sensitive medical details from appearing in unsecured notification messages.
+
+## 24. Consent, Compliance, and Clinical Safety
+
+Provide configurable consent management for:
+
+- General treatment.
+- Specific procedures.
+- Anesthesia or sedation where applicable.
+- Photography.
+- Data processing.
+- External referrals.
+- Electronic communications.
+- Guardian consent for minors where required.
+
+Support:
+- Consent forms.
+- Patient or guardian identity.
+- Consent date and time.
+- Form version.
+- Signatures where legally supported.
+- Withdrawal of consent.
+- Document retention.
+- Consent history.
+
+Design the application to support applicable privacy, healthcare, financial, and record-retention requirements in the deployment jurisdiction, including Sri Lankan requirements where relevant.
+
+Do not claim legal compliance merely because these features exist. Conduct a proper compliance assessment before production deployment.
+
+## 25. Settings and Configuration
+
+Provide a comprehensive settings module.
+
+### Clinic settings
+
+- Clinic name.
+- Logo.
+- Address.
+- Phone and email.
+- Registration information.
+- Branch details.
+- Operating hours.
+- Time zone.
+- Currency.
+- Date and time formats.
+- Invoice numbering.
+- Receipt numbering.
+- Patient numbering.
+
+### Clinical configuration
+
+- Procedure catalog.
+- Diagnosis catalog.
+- Dental chart settings.
+- Tooth numbering system.
+- Clinical templates.
+- Medical history questions.
+- Prescription templates.
+- Recall intervals.
+- Treatment categories.
+
+### Financial configuration
+
+- Price lists.
+- Discounts.
+- Taxes.
+- Payment methods.
+- Refund approval rules.
+- Invoice templates.
+- Insurance providers.
+- Payment gateways.
+
+### System configuration
+
+- Users and roles.
+- Permissions.
+- Notification providers.
+- Email configuration.
+- SMS configuration.
+- File storage.
+- Audit retention.
+- Backup configuration.
+- Integration credentials.
+- Feature flags.
+
+All sensitive settings must be protected by appropriate authorization.
+
+## 26. Technical Architecture and Project Structure
+
+Use a clean, modular architecture that supports future maintenance and expansion.
+
+### Suggested frontend structure
+
+```text
+dental-management-frontend/
+├── src/
+│   ├── app/
+│   │   ├── router/
+│   │   ├── providers/
+│   │   └── configuration/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── forms/
+│   │   ├── tables/
+│   │   ├── dialogs/
+│   │   └── layout/
+│   ├── features/
+│   │   ├── authentication/
+│   │   ├── dashboard/
+│   │   ├── patients/
+│   │   ├── appointments/
+│   │   ├── dental-chart/
+│   │   ├── clinical-records/
+│   │   ├── treatment-plans/
+│   │   ├── prescriptions/
+│   │   ├── imaging/
+│   │   ├── billing/
+│   │   ├── insurance/
+│   │   ├── inventory/
+│   │   ├── sterilization/
+│   │   ├── laboratory/
+│   │   ├── referrals/
+│   │   ├── reports/
+│   │   ├── staff/
+│   │   ├── notifications/
+│   │   └── settings/
+│   ├── hooks/
+│   ├── services/
+│   ├── types/
+│   ├── schemas/
+│   ├── utils/
+│   └── styles/
+├── public/
+├── tests/
+├── Dockerfile
+└── package.json
+```
+
+Organize code by business feature. Avoid putting the entire application into a few large components.
+
+### Suggested backend structure
+
+```text
+DentalManagement.sln
+├── src/
+│   ├── DentalManagement.Api/
+│   │   ├── Controllers/
+│   │   ├── Middleware/
+│   │   ├── Authorization/
+│   │   ├── Configuration/
+│   │   └── Program.cs
+│   ├── DentalManagement.Application/
+│   │   ├── Patients/
+│   │   ├── Appointments/
+│   │   ├── ClinicalRecords/
+│   │   ├── DentalChart/
+│   │   ├── TreatmentPlans/
+│   │   ├── Billing/
+│   │   ├── Inventory/
+│   │   ├── Notifications/
+│   │   └── Common/
+│   ├── DentalManagement.Domain/
+│   │   ├── Entities/
+│   │   ├── Enums/
+│   │   ├── ValueObjects/
+│   │   └── DomainServices/
+│   └── DentalManagement.Infrastructure/
+│       ├── Persistence/
+│       ├── Repositories/
+│       ├── Identity/
+│       ├── FileStorage/
+│       ├── Integrations/
+│       └── BackgroundJobs/
+├── tests/
+│   ├── DentalManagement.UnitTests/
+│   └── DentalManagement.IntegrationTests/
+├── Dockerfile
+└── docker-compose.yml
+```
+
+Use these projects as a starting point. Adjust the structure when a simpler design is justified. Do not introduce unnecessary abstraction.
+
+### Architecture rules
+
+- Use dependency injection.
+- Keep business logic out of controllers.
+- Use DTOs instead of exposing database entities directly.
+- Use clear validation rules.
+- Use asynchronous database operations.
+- Use database transactions for operations that must succeed or fail together.
+- Use appropriate indexes and constraints.
+- Use migrations for schema changes.
+- Implement centralized exception handling.
+- Use structured logging.
+- Version APIs when appropriate.
+- Keep external integrations behind interfaces.
+- Avoid duplicated business logic.
+- Avoid circular dependencies.
+- Do not use in-memory lists as substitutes for production persistence.
+
+## 27. Database Design
+
+Use SQL Server with Entity Framework Core.
+
+Create normalized tables and appropriate relationships for all modules.
+
+Core tables should include entities such as:
+
+- Tenants or Organizations.
+- Clinics.
+- Branches.
+- Users.
+- Roles.
+- Permissions.
+- UserRoles.
+- RolePermissions.
+- Patients.
+- PatientContacts.
+- EmergencyContacts.
+- PatientMedicalHistories.
+- PatientAllergies.
+- PatientMedications.
+- Dentists.
+- Staff.
+- DentistSchedules.
+- DentistLeaves.
+- DentalChairs.
+- Appointments.
+- AppointmentStatusHistories.
+- ClinicalEncounters.
+- ClinicalNotes.
+- ClinicalDiagnoses.
+- ToothChartRecords.
+- ToothSurfaceFindings.
+- PeriodontalExaminations.
+- TreatmentPlans.
+- TreatmentPlanItems.
+- ProcedureCatalog.
+- CompletedProcedures.
+- Prescriptions.
+- PrescriptionItems.
+- MedicationCatalog.
+- PatientDocuments.
+- ImagingStudies.
+- ConsentForms.
+- ConsentRecords.
+- Invoices.
+- InvoiceItems.
+- Payments.
+- PaymentAllocations.
+- Refunds.
+- CreditNotes.
+- InsuranceProviders.
+- PatientInsurancePolicies.
+- InsuranceClaims.
+- InsuranceClaimItems.
+- InventoryItems.
+- InventoryBatches.
+- InventoryTransactions.
+- Suppliers.
+- PurchaseOrders.
+- PurchaseOrderItems.
+- SterilizationCycles.
+- SterilizationLoads.
+- LaboratoryCases.
+- Referrals.
+- Notifications.
+- AuditLogs.
+- ClinicSettings.
+
+This is a starting list, not a requirement to create every table independently if an equivalent normalized design is more appropriate.
+
+### Database requirements
+
+- Use primary keys and foreign keys.
+- Define appropriate unique constraints.
+- Use indexes for frequent searches.
+- Store timestamps consistently and display them in the clinic's configured time zone.
+- Use decimal types for monetary values.
+- Use appropriate date and time types.
+- Support soft deletion only where appropriate.
+- Preserve required clinical and financial history.
+- Use concurrency control for records that may be edited by multiple users.
+- Add tenant and branch scoping where required.
+- Avoid unrestricted cascade deletes on clinical and financial records.
+- Maintain created-by, created-at, modified-by, and modified-at fields where appropriate.
+- Add audit history for sensitive actions.
+- Use database transactions for payment, stock movement, and treatment completion workflows.
+
+Provide the actual EF Core entity classes, relationship configurations, migrations, and seed data necessary to run the application.
+
+## 28. API Design
+
+Build a documented RESTful API.
+
+Example endpoints:
+
+```text
+/api/v1/auth/login
+/api/v1/auth/refresh
+/api/v1/patients
+/api/v1/patients/{patientId}
+/api/v1/patients/{patientId}/medical-history
+/api/v1/patients/{patientId}/dental-chart
+/api/v1/patients/{patientId}/appointments
+/api/v1/appointments
+/api/v1/appointments/{appointmentId}/status
+/api/v1/clinical-encounters
+/api/v1/treatment-plans
+/api/v1/treatment-plans/{planId}/approve
+/api/v1/procedures
+/api/v1/prescriptions
+/api/v1/invoices
+/api/v1/payments
+/api/v1/insurance/claims
+/api/v1/inventory/items
+/api/v1/inventory/transactions
+/api/v1/laboratory/cases
+/api/v1/referrals
+/api/v1/reports/revenue
+/api/v1/reports/appointments
+/api/v1/notifications
+/api/v1/settings
+```
+
+These are illustrative endpoint names. Implement consistent routes for the final domain model.
+
+### API standards
+
+- Use appropriate HTTP methods and status codes.
+- Validate every incoming request.
+- Return consistent error responses.
+- Implement pagination, filtering, and sorting.
+- Use cancellation tokens where appropriate.
+- Apply authorization policies.
+- Prevent mass assignment.
+- Validate entity ownership and tenant boundaries.
+- Use idempotency for operations vulnerable to duplicate submissions.
+- Document request and response schemas with OpenAPI.
+- Use API integration tests.
+
+Connect every frontend module to its actual backend endpoints.
+
+## 29. Security Requirements
+
+Security is mandatory because the application handles sensitive healthcare and financial information.
+
+Implement:
+
+- Secure authentication.
+- Server-side authorization.
+- Least-privilege permissions.
+- Secure session and token handling.
+- HTTPS.
+- Input validation.
+- Output encoding.
+- SQL injection prevention.
+- Protection against cross-site scripting.
+- CSRF protection where cookie-based authentication is used.
+- Rate limiting.
+- Login abuse protection.
+- Secure file uploads.
+- Malware scanning integration where appropriate.
+- Secrets management.
+- Encryption in transit and suitable encryption at rest.
+- Secure backup and recovery.
+- Audit logs for sensitive data access and modification.
+- Restricted exports.
+- Database least-privilege access.
+- Dependency vulnerability scanning.
+- Automated security testing.
+
+Do not log passwords, access tokens, unnecessary medical information, or payment card details.
+
+Use a payment provider's hosted checkout or tokenization instead of storing raw card details.
+
+Design a threat model and complete security testing before deployment.
+
+## 30. Audit Trail and Record Integrity
+
+Create an audit trail for sensitive clinical, administrative, and financial operations.
+
+Record:
+- User.
+- Action.
+- Entity type.
+- Entity identifier.
+- Timestamp.
+- Relevant change summary.
+- Request or correlation identifier.
+- Branch or tenant context.
+- Reason for sensitive overrides, where required.
+
+Track access to sensitive records when required by the clinic's policies and applicable law.
+
+Clinical notes, signed consent records, invoices, payment transactions, and finalized treatment records must not be silently overwritten or physically deleted through ordinary application workflows.
+
+Implement amendment, reversal, or correction workflows with appropriate permissions.
+
+Restrict audit log modification and deletion.
+
+## 31. AI Features — Optional, Controlled Integration
+
+Design an optional AI service layer that can be enabled only when the clinic chooses to configure a supported provider.
+
+Potential features:
+- Summarize previous dental visits.
+- Draft clinical note summaries.
+- Summarize uploaded dental reports.
+- Help prepare patient-friendly treatment explanations.
+- Suggest relevant information that may be missing from a clinical note.
+- Generate administrative reports from authorized data.
+- Draft recall and follow-up messages.
+- Help staff search approved clinic documentation.
+
+### AI safeguards
+
+- Never invent examination findings, diagnoses, allergies, or medical history.
+- Keep AI-generated content visibly marked as a draft.
+- Require clinician review before adding AI-generated clinical content to a finalized record.
+- Do not automatically prescribe medications or execute treatment decisions.
+- Respect tenant boundaries, permissions, and patient consent.
+- Avoid sending identifiable health data to external AI services unless the required legal, privacy, contractual, and security requirements have been satisfied.
+- Provide audit records for AI-assisted clinical actions.
+- Handle AI provider failures gracefully.
+- Keep the core application functional if AI is disabled.
+
+Do not make AI a dependency for routine patient registration, scheduling, charting, or billing.
+
+## 32. Performance and Reliability
+
+The system must remain responsive as the number of patients, encounters, appointments, and transactions increases.
+
+Requirements:
+- Server-side pagination.
+- Database indexes for common filters.
+- Efficient EF Core queries.
+- Avoid unnecessary eager loading.
+- Avoid N+1 query patterns.
+- Use caching only where safe and appropriate.
+- Invalidate cached data after relevant changes.
+- Use background jobs for nonessential asynchronous operations.
+- Support retry policies for transient external service failures.
+- Prevent duplicate background job effects.
+- Add health-check endpoints.
+- Provide structured operational logs.
+- Monitor application errors and performance.
+- Configure backups and periodically test restoration.
+- Support graceful failure when optional external services are unavailable.
+
+Do not cache sensitive patient information across users or tenants without a secure, explicit design.
+
+## 33. Testing and Acceptance Criteria
+
+Create automated tests throughout development.
+
+### Frontend testing
+
+Test:
+- Login and navigation.
+- Patient registration and validation.
+- Appointment booking.
+- Dental chart interactions.
+- Treatment-plan approval.
+- Clinical note editing.
+- Invoice creation.
+- Payment entry.
+- Permission-based UI behavior.
+- Responsive layouts.
+- Error and loading states.
+
+### Backend testing
+
+Test:
+- Authentication.
+- Authorization.
+- Patient CRUD operations.
+- Appointment conflict detection.
+- Dentist availability validation.
+- Clinical encounter lifecycle.
+- Dental chart history.
+- Treatment-plan state transitions.
+- Invoice calculations.
+- Payment allocations.
+- Refunds and reversals.
+- Inventory transactions.
+- Tenant isolation.
+- Audit history.
+- File access permissions.
+
+### End-to-end tests
+
+Create realistic workflows such as:
+
+**Workflow A: New patient**
+
+Register patient → Record medical history → Book appointment → Check in → Complete examination → Save dental chart → Create treatment plan.
+
+**Workflow B: Treatment**
+
+Open encounter → Review medical alerts → Record diagnosis → Approve treatment plan → Perform procedure → Update clinical record → Generate invoice → Receive payment → Issue receipt → Schedule follow-up.
+
+**Workflow C: Prescription**
+
+Select patient → Open encounter → Review allergies → Create prescription → Validate required fields → Authorize prescription → Generate printable document.
+
+**Workflow D: Inventory**
+
+Create purchase order → Receive goods → Record batch and expiry → Consume materials during a completed procedure → Update stock ledger → Generate low-stock alert when appropriate.
+
+**Workflow E: Multi-branch access**
+
+Log in as a branch user → Verify authorized records are accessible → Attempt unauthorized cross-branch access → Confirm that the backend rejects the request.
+
+### Acceptance criteria
+
+The system is not complete until:
+
+- All required modules have functional frontend screens.
+- Forms validate input correctly.
+- Data persists in SQL Server.
+- Frontend and backend are integrated.
+- Role and permission checks work on the server.
+- Important workflows are covered by automated tests.
+- Clinical and financial history is preserved.
+- Responsive layouts work across target devices.
+- The application can be built and run using documented instructions.
+- Database migrations run successfully.
+- Production secrets are not embedded in source code.
+- Known limitations and unfinished features are explicitly documented.
+
+## 34. Development Execution Plan
+
+Develop the system incrementally. Do not attempt to generate the entire production application in one response.
+
+### Phase 1 — Foundation
+
+- Finalize requirements.
+- Establish architecture.
+- Create frontend and backend projects.
+- Configure SQL Server and Entity Framework Core.
+- Implement authentication and authorization.
+- Establish design tokens and responsive layouts.
+- Create shared UI components.
+- Set up logging, validation, and error handling.
+- Configure migrations and test projects.
+
+### Phase 2 — Core Clinic Operations
+
+- Dashboard.
+- Clinic and branch management.
+- Dentist and staff management.
+- Patient registration.
+- Patient profile.
+- Appointment calendar.
+- Appointment lifecycle.
+- Notifications.
+
+### Phase 3 — Clinical Workflows
+
+- Medical history.
+- Dental history.
+- Dental chart and odontogram.
+- Periodontal charting.
+- Clinical encounters.
+- Diagnoses.
+- Treatment plans.
+- Procedure completion.
+- Prescriptions.
+- Imaging and documents.
+- Consent management.
+
+### Phase 4 — Business Operations
+
+- Procedure catalog and pricing.
+- Invoices.
+- Payments.
+- Receipts.
+- Insurance claims.
+- Inventory and purchasing.
+- Sterilization tracking.
+- Laboratory management.
+- Referrals.
+- Follow-ups and recalls.
+
+### Phase 5 — Advanced Features
+
+- Reporting and analytics.
+- Multi-branch controls.
+- Optional AI integration.
+- External integrations.
+- Advanced notification workflows.
+- PWA enhancements.
+- Advanced auditing.
+
+### Phase 6 — Production Readiness
+
+- Automated testing.
+- Security review.
+- Performance optimization.
+- Accessibility testing.
+- Backup and recovery testing.
+- Docker configuration.
+- CI/CD.
+- Production deployment.
+- User acceptance testing.
+- Documentation and staff training.
+
+## 35. How You Must Work as the AI Developer
+
+Follow these rules throughout implementation:
+
+1. First analyze the complete requirements and propose a clear architecture, module dependencies, database design, and implementation sequence.
+
+2. Identify missing requirements and important technical decisions before writing large amounts of code.
+
+3. Do not generate the entire application as one massive code block. Work module by module.
+
+4. For each module, implement the frontend, backend, database entities, migrations, validation, authorization, API contracts, and tests.
+
+5. Do not use fake buttons, placeholder forms, hardcoded statistics, or simulated production data as substitutes for working functionality.
+
+6. Use seed data only for development and testing. Clearly distinguish seed data from production data.
+
+7. Do not leave important methods as TODOs or return hardcoded successful responses.
+
+8. Do not silently change existing code, configuration, database behavior, or unrelated functionality when modifying an existing project.
+
+9. When working in an existing repository, inspect the current structure and reuse established conventions where sensible.
+
+10. If requirements conflict or a design decision could affect clinical safety, financial integrity, or data security, explain the issue and propose a safe solution.
+
+11. After implementing each module, list the files created or modified, database changes, API endpoints, tests, and manual verification steps.
+
+12. Fix build errors, TypeScript errors, backend errors, migration issues, and failed tests before declaring the module complete.
+
+13. Keep the frontend and backend contracts consistent.
+
+14. Provide meaningful loading, empty, success, validation, and failure states.
+
+15. Use realistic sample data for development, without exposing real patient information.
+
+16. Keep the application configurable instead of hardcoding clinic-specific business rules.
+
+17. Document all external dependencies, configuration values, and required environment variables.
+
+18. Never claim that an integration, feature, or test works unless it has actually been implemented and verified.
+
+## 36. First Deliverables
+
+Before beginning full implementation, provide the following:
+
+1. System architecture diagram.
+2. Complete module breakdown.
+3. Module dependency map.
+4. Database ER diagram.
+5. Initial database schema and entity relationships.
+6. Role-permission matrix.
+7. Frontend navigation structure.
+8. Responsive UI design system.
+9. API endpoint specification.
+10. Development roadmap with module dependencies.
+11. Testing strategy.
+12. Security and privacy plan.
+13. Local development setup instructions.
+14. Initial project folder structure.
+15. A list of important assumptions and questions requiring clarification.
+
+After presenting these deliverables, begin Phase 1 implementation.
+
+Build and verify each phase before proceeding to the next.
+
+## Final Objective
+
+Deliver a **professional, secure, scalable, fully functional, mobile-friendly Dental Clinic Management System** using React, TypeScript, ASP.NET Core Web API, C#, Entity Framework Core, and SQL Server.
+
+The final application should support the complete dental clinic workflow from patient registration to diagnosis, interactive odontogram charting, treatment planning, procedure completion, prescriptions, billing, payments, inventory, laboratory cases, and long-term patient follow-up.
+
+Prioritize clinical accuracy, patient privacy, usability, reliable data persistence, financial integrity, and maintainable code.
+
+The application must be suitable for further testing and deployment in a real dental clinic after appropriate clinical validation, security review, legal assessment, and operational acceptance testing.
